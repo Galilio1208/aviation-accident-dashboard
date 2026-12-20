@@ -1,5 +1,7 @@
 # Aviation safety review | Accident volume and injury severity
 
+[![Verify analysis](https://github.com/Galilio1208/aviation-accident-dashboard/actions/workflows/analysis.yml/badge.svg?branch=main)](https://github.com/Galilio1208/aviation-accident-dashboard/actions/workflows/analysis.yml) · [Portfolio](https://galilio1208.github.io/Galilio1208/)
+
 **Saurabh Malik** · [GitHub profile](https://github.com/Galilio1208) · [Excel dashboard](Aviation_Dashboard.xlsx) · [Review code](review.py) · [Phase results](outputs/phase_review.csv)
 
 **Which historical cases should a safety team review first?** Landing accounted for the most reported accidents in this sample (6,931). Maneuvering accounted for fewer (2,692), yet 1,888 involved a recorded fatal or serious injury, compared with 520 on landing.
