@@ -1,6 +1,6 @@
 # Aviation safety in Excel
 
-**Saurabh Malik** · [Analytics portfolio](https://github.com/Galilio1208/ecommerce-dashboard/tree/main/portfolio) · [MRI capacity planning](https://github.com/Galilio1208/ecommerce-dashboard/tree/main/portfolio/hospital-capacity-review) · [Grid peak response](https://github.com/Galilio1208/ecommerce-dashboard/tree/main/portfolio/grid-peak-planning)
+**Saurabh Malik** · [Analytics portfolio](https://github.com/Galilio1208) · [MRI capacity planning](https://github.com/Galilio1208/Healthcare-Capacity-Planning-Analytics) · [Grid peak response](https://github.com/Galilio1208/Energy-Demand-Optimization-Analytics)
 
 [Excel dashboard](Aviation_Dashboard.xlsx) · [Project report](docs/Aviation_Accident_Dashboard_Project_Overview.pdf) · [KPI cards](Images/kpi-cards.png) · [Filter controls](Images/filters.png)
 
