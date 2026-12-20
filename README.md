@@ -1,113 +1,29 @@
-# Aviation Accident Dashboard
+# Aviation safety in Excel
 
-📄 Detailed Report: [View Project Report](docs/Aviation_Accident_Dashboard_Project_Overview.pdf)
+**Saurabh Malik** · [Analytics portfolio](https://github.com/Galilio1208/ecommerce-dashboard/tree/main/portfolio) · [MRI capacity planning](https://github.com/Galilio1208/ecommerce-dashboard/tree/main/portfolio/hospital-capacity-review) · [Grid peak response](https://github.com/Galilio1208/ecommerce-dashboard/tree/main/portfolio/grid-peak-planning)
 
----
+[Excel dashboard](Aviation_Dashboard.xlsx) · [Project report](docs/Aviation_Accident_Dashboard_Project_Overview.pdf) · [KPI cards](Images/kpi-cards.png) · [Filter controls](Images/filters.png)
 
-## Project Overview
-The Aviation Accident Dashboard is an interactive Excel-based data analysis project designed to explore aviation accident records and identify meaningful patterns across time, location, purpose of flight, phase of flight, and aircraft damage.
+## What does the accident count measure?
 
-This dashboard transforms raw aviation data into easy-to-understand visual insights using pivot tables, charts, slicers, and KPI cards. The goal of the project is to support analytical decision-making and present accident trends in a clear, professional format.
+The dashboard's first card shows **88,889**. Its pivot table counts populated `Event.Id` rows. The data sheet contains **84,468 distinct event identifiers**, including records classified as incidents. That distinction changes how a safety team should interpret the dashboard.
 
----
+| Workbook check | Count |
+| --- | ---: |
+| Rows classified as Accident | 85,015 |
+| Rows classified as Incident | 3,874 |
+| Rows beyond one per event ID | 4,421 |
 
-## Objectives
-- Analyze aviation accident trends over time
-- Identify locations with higher accident occurrence
-- Study accidents by purpose of flight
-- Examine accident distribution across phases of flight
-- Understand aircraft damage patterns
-- Build an interactive Excel dashboard for analysis
+For an accident-only overview, filter `Investigation.Type` first and then count distinct event IDs. Inspect repeated identifiers before combining injury totals. Several records may describe different aircraft associated with one event.
 
----
+![Excel dashboard showing event counts, injuries, flight purpose, damage and phase](Images/dashboard-overview.png)
 
-## Tools Used
-- Microsoft Excel
-- Pivot Tables
-- Pivot Charts
-- Slicers
-- Timeline Filters
-- KPI Cards
-- Data Cleaning and Formatting
+## Where to investigate
 
----
+Landing and takeoff stand out in the phase-of-flight chart. Compare them within the same time period, aircraft category, flight purpose and country. Review records with missing phase information before ranking causes.
 
-## Dataset
-This project uses aviation accident records containing fields such as:
-- Event Date
-- Location
-- Country
-- Injury Severity
-- Aircraft Damage
-- Aircraft Category
-- Purpose of Flight
-- Weather Condition
-- Broad Phase of Flight
-- Total Fatal Injuries
-- Total Serious Injuries
-- Total Minor Injuries
-- Total Uninjured
+Use these counts to choose records for review. Comparing safety rates across locations requires a matching exposure measure such as departures, landings or flight hours. Higher traffic alone can increase a location's incident count.
 
----
+## Using the workbook
 
-## Dashboard Features
-- KPI summary section for high-level metrics
-- Year-wise accident trend analysis
-- Location-wise accident analysis
-- Purpose of flight breakdown
-- Phase of flight analysis
-- Aircraft damage analysis
-- Interactive slicers and filters for dynamic exploration
-
----
-
-## Dashboard Preview
-
-### Main Dashboard
-![Dashboard Overview](Images/dashboard-overview.png)
-
-### KPI Section
-![KPI Cards](Images/kpi-cards.png)
-
-### Filters
-![Filters](Images/filters.png)
-
----
-
-## Documentation
-
-A detailed project report is available here:
-
-📄 [Project Overview PDF](docs/Aviation_Accident_Dashboard_Project_Overview.pdf)
-
----
-
-## Key Insights
-- Aviation accident patterns vary across different years.
-- Certain locations show a higher concentration of accidents.
-- Purpose of flight plays an important role in accident distribution.
-- Some phases of flight appear more accident-prone than others.
-- Aircraft damage categories help highlight the severity of incidents.
-
----
-
-## Files Included
-- `Aviation_Dashboard.xlsx` – Main Excel dashboard project
-- `README.md` – Project documentation
-- `Images/` – Dashboard screenshots
-- `docs/` – Project report PDF
-
----
-
-## Skills Demonstrated
-- Data Analysis
-- Data Visualization
-- Dashboard Design
-- Excel Reporting
-- Analytical Thinking
-- Insight Communication
-
----
-
-## Conclusion
-This project demonstrates how Microsoft Excel can be used to build an interactive and professional dashboard for analyzing aviation accident data. It highlights the ability to clean, structure, visualize, and communicate insights effectively through a business-friendly reporting format.
+Open the dashboard in Excel, clear the timeline and slicers, and note the starting totals. Change one filter at a time. The supporting sheets contain pivot tables for location, year, flight purpose, flight phase, damage and injury counts. To reproduce the row checks, use the Data sheet and compare a count of Event.Id with its distinct count in the Excel Data Model.
