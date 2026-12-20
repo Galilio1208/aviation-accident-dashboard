@@ -1,29 +1,53 @@
-# Aviation safety in Excel
+# Aviation safety review | Accident volume and injury severity
 
-**Saurabh Malik** · [Analytics portfolio](https://github.com/Galilio1208) · [MRI capacity planning](https://github.com/Galilio1208/Healthcare-Capacity-Planning-Analytics) · [Grid peak response](https://github.com/Galilio1208/Energy-Demand-Optimization-Analytics)
+**Saurabh Malik** · [GitHub profile](https://github.com/Galilio1208) · [Excel dashboard](Aviation_Dashboard.xlsx) · [Review code](review.py) · [Phase results](outputs/phase_review.csv)
 
-[Excel dashboard](Aviation_Dashboard.xlsx) · [Project report](docs/Aviation_Accident_Dashboard_Project_Overview.pdf) · [KPI cards](Images/kpi-cards.png) · [Filter controls](Images/filters.png)
+**Which historical cases should a safety team review first?** Landing accounted for the most reported accidents in this sample (6,931). Maneuvering accounted for fewer (2,692), yet 1,888 involved a recorded fatal or serious injury, compared with 520 on landing.
 
-## What does the accident count measure?
+For a review focused on severe outcomes, sample maneuvering, cruise and takeoff cases together. They account for **5,776 of 8,952 severe accidents** in the review, including 306 unassigned severe cases in the denominator. Keep landing in a separate review of high-volume events. Any present-day intervention would need newer data and exposure measures such as flight hours or departures.
 
-The dashboard's first card shows **88,889**. Its pivot table counts populated `Event.Id` rows. The data sheet contains **84,468 distinct event identifiers**, including records classified as incidents. That distinction changes how a safety team should interpret the dashboard.
+![Comparison of accident counts and severe shares by flight phase. Landing leads volume and maneuvering leads severe share among assigned phases.](outputs/phase_review.svg)
 
-| Workbook check | Count |
-| --- | ---: |
-| Rows classified as Accident | 85,015 |
-| Rows classified as Incident | 3,874 |
-| Rows beyond one per event ID | 4,421 |
+## Which records qualify?
 
-For an accident-only overview, filter `Investigation.Type` first and then count distinct event IDs. Inspect repeated identifiers before combining injury totals. Several records may describe different aircraft associated with one event.
+The analysis covers **27,139 accident IDs** from U.S. personal flights in 1982–2000. Sustained coverage begins in 1982. Fatal injury counts are populated on 2,129 of 2,220 rows in 2000 and only 425 of 2,063 in 2001. Every row from 2008 onward lacks flight phase. Blank, conflicting, Unknown and Other phase labels remain unassigned. The [annual coverage audit](outputs/yearly_coverage.csv) shows why the full workbook cannot support this comparison.
 
-![Excel dashboard showing event counts, injuries, flight purpose, damage and phase](Images/dashboard-overview.png)
+Each ID must have one date and investigation type. Country and flight purpose must agree across all associated rows. An accident counts once as severe if a consistent fatal or serious injury count is positive. If neither is positive and either is missing or inconsistent, the outcome stays unresolved. The plotted shares use all accident IDs in each phase as the denominator. They describe reported cases and cannot establish risk per flight or causation.
 
-## Where to investigate
+**Sensitivity check.** The maneuvering share exceeded the landing share in both 1982–1991 and 1992–2000. Across the full period, 76 IDs had unresolved severity and 423 had no usable phase. Even assigning all 306 severe unassigned cases to landing and treating its 27 unresolved outcomes as severe raises its share only to **11.8%**. Assigning all 117 remaining unassigned cases to maneuvering lowers its share to **67.2%**. The [results](outputs/phase_review.csv) include outcome-only bounds and separate phase reassignment bounds for each period.
 
-Landing and takeoff stand out in the phase-of-flight chart. Compare them within the same time period, aircraft category, flight purpose and country. Review records with missing phase information before ranking causes.
+## Reconciling the Excel dashboard
 
-Use these counts to choose records for review. Comparing safety rates across locations requires a matching exposure measure such as departures, landings or flight hours. Higher traffic alone can increase a location's incident count.
+| Check | What it means |
+| --- | --- |
+| 88,889 rows | The first pivot counts populated IDs, including 85,015 accident rows and 3,874 incident rows. |
+| 84,468 distinct IDs | A distinct count still merges unrelated records. Just 12 IDs appear across 1,607 rows from 2022. |
+| 28 IDs spanning multiple dates | The analysis sets aside all 3,537 affected rows before applying filters. Review these keys against source records before any longitudinal reporting. |
+| 84,440 remaining IDs | Of these, 910 occur on multiple rows. The analysis uses one record per ID as a working assumption. |
 
-## Using the workbook
+The dashboard sums **50,201 fatal injuries** across rows. Quarantined rows contribute 1,377. Counting repeated, consistent values once per remaining ID removes another 1,598, leaving 47,226 recorded fatalities under that assumption. Missing fatal counts on 11,267 remaining IDs and uncertainty about the original reporting unit prevent treating this as a definitive death toll.
 
-Open the dashboard in Excel, clear the timeline and slicers, and note the starting totals. Change one filter at a time. The supporting sheets contain pivot tables for location, year, flight purpose, flight phase, damage and injury counts. To reproduce the row checks, use the Data sheet and compare a count of Event.Id with its distinct count in the Excel Data Model.
+[Scope reconciliation](outputs/scope.csv) · [Quarantined keys](outputs/quarantined_ids.csv) · [All four injury and uninjured measures](outputs/injury_bridge.csv)
+
+## Reproduce the analysis
+
+Use Python 3.12 in a virtual environment from this directory.
+
+```sh
+python -m pip install -r requirements.txt
+python review.py
+python -m unittest -v
+```
+
+The script reads the existing Data and KPI sheets, checks all five cached pivot totals, and rebuilds the CSV files and SVG. The Excel reader may warn about unsupported slicers. It never saves the workbook. The supplied workbook is the source for this analysis. Its upstream extract and transformations have not been independently verified.
+
+<details>
+<summary>Original Excel dashboard and supporting report</summary>
+
+Open the workbook in Excel and clear the timeline and slicers to reproduce the original row totals.
+
+![Original Excel dashboard](Images/dashboard-overview.png)
+
+[Project report](docs/Aviation_Accident_Dashboard_Project_Overview.pdf) · [KPI cards](Images/kpi-cards.png) · [Filter controls](Images/filters.png)
+
+</details>

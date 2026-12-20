@@ -1,0 +1,13 @@
+measure,count
+workbook_rows,88889
+accident_rows,85015
+incident_rows,3874
+distinct_ids,84468
+quarantined_ids,28
+quarantined_rows,3537
+remaining_ids,84440
+remaining_multirow_ids,910
+remaining_accident_ids,80937
+review_accident_ids,27139
+review_severe,8952
+review_unresolved_outcome,76

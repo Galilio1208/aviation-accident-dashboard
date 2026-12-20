@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="684" viewBox="0 0 1040 684" role="img" aria-labelledby="title desc">
+<title id="title">Accident volume and severity by flight phase</title>
+<desc id="desc">The widest bar on the left shows the most reported accidents. On the right, bars show the share with at least one recorded serious or fatal injury. Values are available in phase_review.csv.</desc>
+<rect width="1040" height="684" rx="14" fill="#f7faf9"/>
+<g font-family="Arial, sans-serif">
+<text x="36" y="40" font-size="15" fill="#0b706c" font-weight="700" text-anchor="start">U.S. PERSONAL FLIGHTS     /     1982–2000</text>
+<text x="36" y="86" font-size="35" fill="#132e42" font-weight="700" text-anchor="start">Where do severe outcomes concentrate?</text>
+<text x="36" y="119" font-size="18" fill="#42576a" font-weight="400" text-anchor="start">27,139 reported accident IDs   ·   Severe means at least one recorded fatal or serious injury.</text>
+<path d="M36 143 H1004" stroke="#cfdbdf"/>
+<text x="36" y="177" font-size="17" fill="#132e42" font-weight="700" text-anchor="start">Phase</text>
+<text x="211" y="177" font-size="17" fill="#0b706c" font-weight="700" text-anchor="start">Reported accidents</text>
+<text x="630" y="177" font-size="17" fill="#aa4721" font-weight="700" text-anchor="start">Severe share</text>
+<text x="1004" y="177" font-size="17" fill="#132e42" font-weight="700" text-anchor="end">Severe IDs</text>
+<path d="M36 231 H1004" stroke="#cfdbdf"/>
+<text x="36" y="218" font-size="17" fill="#132e42" font-weight="600" text-anchor="start">Landing</text>
+<rect x="211" y="204" width="300.00" height="16" rx="3" fill="#0b706c"/>
+<text x="521.0" y="218" font-size="17" fill="#0b706c" font-weight="700" text-anchor="start">6,931</text>
+<rect x="630" y="204" width="20.26" height="16" rx="3" fill="#aa4721"/>
+<text x="660.2568171980955" y="218" font-size="17" fill="#aa4721" font-weight="700" text-anchor="start">7.5%</text>
+<text x="1004" y="218" font-size="17" fill="#132e42" font-weight="600" text-anchor="end">520</text>
+<path d="M36 271 H1004" stroke="#cfdbdf"/>
+<text x="36" y="258" font-size="17" fill="#132e42" font-weight="600" text-anchor="start">Takeoff</text>
+<rect x="211" y="244" width="254.90" height="16" rx="3" fill="#0b706c"/>
+<text x="475.8982830760352" y="258" font-size="17" fill="#0b706c" font-weight="700" text-anchor="start">5,889</text>
+<rect x="630" y="244" width="88.85" height="16" rx="3" fill="#aa4721"/>
+<text x="728.8537952114111" y="258" font-size="17" fill="#aa4721" font-weight="700" text-anchor="start">32.9%</text>
+<text x="1004" y="258" font-size="17" fill="#132e42" font-weight="600" text-anchor="end">1,938</text>
+<path d="M36 311 H1004" stroke="#cfdbdf"/>
+<text x="36" y="298" font-size="17" fill="#132e42" font-weight="600" text-anchor="start">Cruise</text>
+<rect x="211" y="284" width="210.58" height="16" rx="3" fill="#0b706c"/>
+<text x="431.57567450584327" y="298" font-size="17" fill="#0b706c" font-weight="700" text-anchor="start">4,865</text>
+<rect x="630" y="284" width="108.22" height="16" rx="3" fill="#aa4721"/>
+<text x="748.2219938335046" y="298" font-size="17" fill="#aa4721" font-weight="700" text-anchor="start">40.1%</text>
+<text x="1004" y="298" font-size="17" fill="#132e42" font-weight="600" text-anchor="end">1,950</text>
+<path d="M36 351 H1004" stroke="#cfdbdf"/>
+<text x="36" y="338" font-size="17" fill="#132e42" font-weight="600" text-anchor="start">Approach</text>
+<rect x="211" y="324" width="130.50" height="16" rx="3" fill="#0b706c"/>
+<text x="351.5006492569615" y="338" font-size="17" fill="#0b706c" font-weight="700" text-anchor="start">3,015</text>
+<rect x="630" y="324" width="105.76" height="16" rx="3" fill="#aa4721"/>
+<text x="745.7611940298507" y="338" font-size="17" fill="#aa4721" font-weight="700" text-anchor="start">39.2%</text>
+<text x="1004" y="338" font-size="17" fill="#132e42" font-weight="600" text-anchor="end">1,181</text>
+<path d="M36 391 H1004" stroke="#cfdbdf"/>
+<text x="36" y="378" font-size="17" fill="#132e42" font-weight="600" text-anchor="start">Maneuvering</text>
+<rect x="211" y="364" width="116.52" height="16" rx="3" fill="#0b706c"/>
+<text x="337.519982686481" y="378" font-size="17" fill="#0b706c" font-weight="700" text-anchor="start">2,692</text>
+<rect x="630" y="364" width="189.36" height="16" rx="3" fill="#aa4721"/>
+<text x="829.3610698365528" y="378" font-size="17" fill="#aa4721" font-weight="700" text-anchor="start">70.1%</text>
+<text x="1004" y="378" font-size="17" fill="#132e42" font-weight="600" text-anchor="end">1,888</text>
+<path d="M36 431 H1004" stroke="#cfdbdf"/>
+<text x="36" y="418" font-size="17" fill="#132e42" font-weight="600" text-anchor="start">Climb</text>
+<rect x="211" y="404" width="39.78" height="16" rx="3" fill="#0b706c"/>
+<text x="260.77780983984997" y="418" font-size="17" fill="#0b706c" font-weight="700" text-anchor="start">919</text>
+<rect x="630" y="404" width="134.56" height="16" rx="3" fill="#aa4721"/>
+<text x="774.5593035908596" y="418" font-size="17" fill="#aa4721" font-weight="700" text-anchor="start">49.8%</text>
+<text x="1004" y="418" font-size="17" fill="#132e42" font-weight="600" text-anchor="end">458</text>
+<path d="M36 471 H1004" stroke="#cfdbdf"/>
+<text x="36" y="458" font-size="17" fill="#132e42" font-weight="600" text-anchor="start">Descent</text>
+<rect x="211" y="444" width="35.93" height="16" rx="3" fill="#0b706c"/>
+<text x="256.92555186841724" y="458" font-size="17" fill="#0b706c" font-weight="700" text-anchor="start">830</text>
+<rect x="630" y="444" width="105.07" height="16" rx="3" fill="#aa4721"/>
+<text x="745.0722891566265" y="458" font-size="17" fill="#aa4721" font-weight="700" text-anchor="start">38.9%</text>
+<text x="1004" y="458" font-size="17" fill="#132e42" font-weight="600" text-anchor="end">323</text>
+<path d="M36 511 H1004" stroke="#cfdbdf"/>
+<text x="36" y="498" font-size="17" fill="#132e42" font-weight="600" text-anchor="start">Go-around</text>
+<rect x="211" y="484" width="28.70" height="16" rx="3" fill="#0b706c"/>
+<text x="249.69715769730198" y="498" font-size="17" fill="#0b706c" font-weight="700" text-anchor="start">663</text>
+<rect x="630" y="484" width="101.81" height="16" rx="3" fill="#aa4721"/>
+<text x="741.8099547511313" y="498" font-size="17" fill="#aa4721" font-weight="700" text-anchor="start">37.7%</text>
+<text x="1004" y="498" font-size="17" fill="#132e42" font-weight="600" text-anchor="end">250</text>
+<path d="M36 551 H1004" stroke="#cfdbdf"/>
+<text x="36" y="538" font-size="17" fill="#132e42" font-weight="600" text-anchor="start">Taxi</text>
+<rect x="211" y="524" width="27.31" height="16" rx="3" fill="#0b706c"/>
+<text x="248.31207617948348" y="538" font-size="17" fill="#0b706c" font-weight="700" text-anchor="start">631</text>
+<rect x="630" y="524" width="13.26" height="16" rx="3" fill="#aa4721"/>
+<text x="653.2646592709984" y="538" font-size="17" fill="#aa4721" font-weight="700" text-anchor="start">4.9%</text>
+<text x="1004" y="538" font-size="17" fill="#132e42" font-weight="600" text-anchor="end">31</text>
+<path d="M36 591 H1004" stroke="#cfdbdf"/>
+<text x="36" y="578" font-size="17" fill="#132e42" font-weight="600" text-anchor="start">Standing</text>
+<rect x="211" y="564" width="12.16" height="16" rx="3" fill="#0b706c"/>
+<text x="233.16274707834367" y="578" font-size="17" fill="#0b706c" font-weight="700" text-anchor="start">281</text>
+<rect x="630" y="564" width="102.81" height="16" rx="3" fill="#aa4721"/>
+<text x="742.8113879003558" y="578" font-size="17" fill="#aa4721" font-weight="700" text-anchor="start">38.1%</text>
+<text x="1004" y="578" font-size="17" fill="#132e42" font-weight="600" text-anchor="end">107</text>
+<text x="36" y="627" font-size="16" fill="#42576a" font-weight="400" text-anchor="start">Excluded from phase bars     /     423 unassigned IDs, including 306 with severe outcomes.</text>
+<text x="36" y="657" font-size="16" fill="#42576a" font-weight="400" text-anchor="start">Shares include unresolved outcomes in each denominator. The workbook has no exposure data to estimate risk per flight.</text>
+</g></svg>

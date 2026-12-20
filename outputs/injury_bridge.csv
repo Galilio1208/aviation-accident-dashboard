@@ -1,0 +1,5 @@
+field,excel_row_sum,missing_rows,quarantined_row_sum,unresolved_ids,unresolved_row_sum,repeated_value_difference,once_per_consistent_id
+Total.Fatal.Injuries,50201,11401,1377,11267,0,1598,47226
+Total.Serious.Injuries,21377,12510,810,12322,0,157,20410
+Total.Minor.Injuries,27478,11933,635,11760,0,352,26491
+Total.Uninjured,441889,5912,18222,5863,0,24295,399372
