@@ -1,5 +1,7 @@
 # Aviation safety review | Accident volume and injury severity
 
+[Interactive case study](https://galilio1208.github.io/Galilio1208/cases/aviation.html) · [2-minute walkthrough](https://galilio1208.github.io/Galilio1208/cases/aviation.html#film) · [Offline dashboard](dashboard.html) · [Implementation plan and acceptance tests](IMPLEMENTATION.md)
+
 [![Verify analysis](https://github.com/Galilio1208/aviation-accident-dashboard/actions/workflows/analysis.yml/badge.svg?branch=main)](https://github.com/Galilio1208/aviation-accident-dashboard/actions/workflows/analysis.yml) · [Portfolio](https://galilio1208.github.io/Galilio1208/)
 
 **Saurabh Malik** · [GitHub profile](https://github.com/Galilio1208) · [Excel dashboard](Aviation_Dashboard.xlsx) · [Review code](review.py) · [Phase results](outputs/phase_review.csv)
@@ -9,6 +11,12 @@
 For a review focused on severe outcomes, sample maneuvering, cruise and takeoff cases together. They account for **5,776 of 8,952 severe accidents** in the review, including 306 unassigned severe cases in the denominator. Keep landing in a separate review of high-volume events. Any present-day intervention would need newer data and exposure measures such as flight hours or departures.
 
 ![Comparison of accident counts and severe shares by flight phase. Landing leads volume and maneuvering leads severe share among assigned phases.](outputs/phase_review.svg)
+
+## Explore the decision
+
+Set **100 review slots** and allocate by recorded severe cases. Cruise, takeoff and maneuvering receive 65 slots together. Switch to [2001–2007](outputs/coverage_check.csv) to see why 5,122 unresolved outcomes among 7,558 cases prevent extending the sample plan.
+
+Download the HTML file and open it locally to use the dashboard offline. Run `python refresh_dashboard.py` after rebuilding the analysis, then `python refresh_dashboard.py --check` and `python -m unittest -v` to verify the report.
 
 ## Which records qualify?
 

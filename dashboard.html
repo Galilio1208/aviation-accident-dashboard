@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which case files should we review? · Saurabh Malik</title>
+<style>
+:root{--ink:#122c45;--paper:#f0f4f7;--light:#e2eef9;--main:#125e9d;--second:#ab481d;--hi:#94dbff;--rule:#d8e0e4;--mute:#536474}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.48 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+main{max-width:1200px;width:93%;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--rule)}
+.brand,header button,.row,.controls,.legend,.barrow,.hstack{display:flex;align-items:center;gap:12px}
+.row,.barrow{justify-content:space-between}.hstack{flex-wrap:wrap}
+.brand,.caps{font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--main)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(31px,3.4vw,48px);letter-spacing:-1.6px;line-height:1.1}
+h2{font-size:21px;letter-spacing:-.5px;line-height:1.23}
+h3{font-size:15px}
+.intro{display:flex;justify-content:space-between;gap:20px;align-items:end;margin:25px 0 22px}
+.intro p{margin-top:8px;color:var(--mute);font-size:16px}
+.badge{font-size:12px;font-weight:600;white-space:nowrap;border:1px solid var(--rule);border-radius:30px;padding:6px 12px;background:white}
+button,select,input,summary{cursor:pointer}
+button,select{font:inherit;font-size:14px;color:var(--ink);font-weight:600;background:white;border:1px solid #c2cfd4;border-radius:7px;padding:9px 12px}
+button:hover,select:hover{background:var(--light)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--second);outline-offset:3px}
+header button{font-size:13px;padding:7px 12px;gap:8px}
+button[aria-pressed=true]{background:var(--main);color:white;border-color:var(--main)}
+select{width:100%;max-width:100%;padding-right:6px}
+input[type=range]{width:100%;margin:6px 0;accent-color:var(--main);height:18px}
+.controls{background:var(--ink);color:white;padding:16px 22px;gap:25px;border-radius:13px;flex-wrap:wrap}
+.controls>div{min-width:0;flex:1;display:grid;gap:6px}
+.controls label{font-size:13px;font-weight:600}
+.controls output{font-size:17px;font-weight:700;color:var(--hi)}
+.controls input[type=range]{accent-color:var(--hi);margin:0;height:38px}
+.mini{font-size:13px;color:var(--mute);line-height:1.48}
+.lead{font-size:16px;font-weight:500;line-height:1.48}
+.kpis,.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:16px 0}
+.kpis>div,.panel,details{background:white;border:1px solid var(--rule);border-radius:12px}
+.kpis>div{padding:16px 20px}
+.kpis strong{display:block;font-size:clamp(23px,2.4vw,32px);letter-spacing:-.9px;line-height:1.35;margin:5px 0 2px}
+.kpis>div:first-child{background:var(--light);border-color:var(--light)}
+.kpis>div:first-child strong{color:var(--main)}
+.kpis h3{font-size:14px;color:var(--mute);font-weight:500}
+.grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.panel,details{padding:22px 24px}
+.panel>p,.panel>h3{margin-top:7px}
+.panel .row{flex-wrap:wrap}
+.legend{font-size:13px;gap:18px;flex-wrap:wrap;color:var(--mute);margin:17px 0}
+.legend span:before{content:"";display:inline-block;background:var(--main);width:11px;height:11px;border-radius:2px;margin-right:7px}
+.legend span+span:before{background:var(--second)}
+.track{height:12px;background:#edf1f4;border-radius:3px;position:relative}
+.fill{background:var(--main);height:100%;border-radius:3px}
+.fill.alt{background:var(--second)}
+.note{background:var(--light);padding:14px 16px;border-radius:8px;font-size:14px;line-height:1.55;margin-top:16px}
+.note b{color:var(--main)}
+.break{border-top:1px solid var(--rule);padding-top:16px;margin-top:16px}
+.tabular{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;margin-top:12px;white-space:nowrap}
+th,td{padding:10px 8px;border-bottom:1px solid var(--rule)}
+thead th{font-size:13px;font-weight:500;color:var(--mute)}
+th:first-child,td:first-child{text-align:left}
+tr.selected{background:var(--light)}
+details{margin:16px 0}summary{font-weight:700}details p{margin-top:12px;max-width:98ch;color:var(--mute)}
+footer{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:24px 0}
+#distribution{margin-top:15px}
+#distribution button{width:100%;display:grid;grid-template-columns:110px 1fr 44px;align-items:center;gap:8px;text-align:left;border:1px solid transparent;padding:6px 8px;font-size:14px}
+#distribution button:hover,#distribution button[aria-pressed=true]{background:var(--light);color:var(--main)}
+#distribution strong{text-align:right}
+#assigned{font-size:14px;font-weight:600;color:var(--main)}
+.caps{margin-bottom:8px}
+#evidence{margin:14px 0}
+#evidence div,#bands .row{margin:7px 0;font-size:14px}
+#bands .row{margin-top:18px;gap:6px}
+#bands .track{height:16px}
+#bands .fill{min-width:2px;position:absolute}
+#bands strong{font-size:14px}
+.controls select:disabled,.controls input:disabled{opacity:.75;cursor:not-allowed}
+@media(max-width:460px){#distribution button{grid-template-columns:93px 1fr 39px;font-size:13px;padding:6px 4px}}
+
+@media(max-width:960px){
+ .panel,details{padding:18px}.kpis>div{padding:14px}.kpis,.grid{gap:10px}
+ .controls{gap:16px}.intro{align-items:start;flex-direction:column;gap:10px}
+ .badge{display:none}.grid{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+ main{width:94%}.kpis{grid-template-columns:1fr 1fr}.controls{display:grid;grid-template-columns:1fr;padding:15px 18px;gap:12px}
+ .controls>div{gap:4px}.controls input[type=range]{height:26px}.intro{margin:20px 0 16px}.intro p{font-size:14px}
+ .brand{letter-spacing:.7px;font-size:11px;gap:7px}header{padding:12px 0}header button{padding:6px 8px;font-size:12px}
+ .panel,details{padding:16px 13px}.kpis>div{padding:12px}.kpis h3{font-size:13px}
+ h2{font-size:19px}.mini{font-size:12px}.note{padding:12px}
+}
+@media(max-width:370px){.kpis strong{font-size:20px}.kpis>div{padding:10px 8px}header svg{width:20px}}
+@media print{.panel,.grid{break-inside:avoid}body{print-color-adjust:exact}header button{display:none}}
+</style>
+<main>
+<header>
+<div class="brand"><svg width="36" height="30" viewBox="0 0 36 30" aria-hidden="true"><path d="M4 17 17 12V5q2-7 4 0v7l12 5v3l-12-2v6l4 2v2l-6-1-7 1v-2l5-2v-6L4 20Z" fill="var(--main)"/></svg>Aviation  /  Safety review</div>
+<button id="reset"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3v5h5M2 8a6 6 0 1 1 1 4" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>Reset</button>
+</header>
+<div class="intro"><div><h1>Which case files should we review?</h1><p>Allocate a historical sample across U.S. personal-flight accidents and check for missing outcomes.</p></div><span class="badge">Historical cases  /  No exposure data</span></div>
+<noscript>Enable JavaScript for the interactive report.</noscript>
+<div class="controls">
+ <div><label for="period">Case period</label><select id="period"></select></div>
+ <div><label for="policy">Allocate in proportion to</label><select id="policy"><option value="severe">Recorded severe cases</option><option value="accidents">All reported accidents</option></select></div>
+ <div><div class="row"><label for="slots">Review capacity</label><output id="capacity" for="slots"></output></div><input type="range" id="slots" min="25" max="250" step="5"></div>
+</div>
+<section id="metrics" class="kpis" aria-label="Accident sample"></section>
+<div class="grid">
+ <section class="panel">
+  <h2>Suggested review sample</h2>
+  <p class="mini">Select a phase to inspect its evidence. Unassigned cases stay in the sample so missing phase information remains visible.</p>
+  <div id="distribution"></div>
+  <div class="note" id="allocation" role="status"></div>
+ </section>
+ <section class="panel">
+  <div class="caps">Phase detail</div>
+  <div class="row"><h2 id="phase"></h2><span id="assigned"></span></div>
+  <div id="evidence"></div>
+  <div class="break">
+   <h3>How much could missing data matter?</h3>
+   <p class="mini">Severe share among reported cases, from 0% to 100%</p>
+   <div id="bands"></div>
+  </div>
+  <div class="note" id="decision"></div>
+ </section>
+</div>
+<details><summary>Sampling method and data boundaries</summary>
+<p>Each review slot represents one historical file. The suggested allocations multiply each phase’s share of the selected pool by capacity, round down, then assign remaining slots to the largest fractional remainders. Ties are resolved alphabetically. Sample randomly within each phase from the selected pool. This tool does not select records.</p>
+<p>Severe means at least one recorded serious or fatal injury. An unresolved outcome lacks complete evidence for a nonsevere classification. The first interval treats all unresolved outcomes as nonsevere, then as severe. The second also assigns unclassified cases to the selected phase in the most favorable or adverse direction. Its extremes apply to one phase at a time.</p>
+<p>Cases from 2001–2007 are available only to inspect missingness. The planner disables sampling for that period. Flight phase disappears from this workbook after 2007. No exposure data are available, so the shares cannot establish risk per flight. The review excludes keys that span multiple dates or investigation types.</p>
+</details>
+
+<footer><span>Source  ·  Aviation Dashboard workbook  /  U.S. personal flights</span><span>Saurabh Malik &nbsp; / &nbsp; Business analytics</span></footer>
+</main>
+<script type="application/json" id="data">{"1982-2000":[{"phase":"Landing","accidents":6931.0,"severe":520.0,"unknown":27.0,"lower_pct":7.503,"upper_pct":7.892,"phase_stress_low_pct":7.378,"phase_stress_high_pct":11.787},{"phase":"Takeoff","accidents":5889.0,"severe":1938.0,"unknown":15.0,"lower_pct":32.909,"upper_pct":33.164,"phase_stress_low_pct":32.268,"phase_stress_high_pct":36.465},{"phase":"Cruise","accidents":4865.0,"severe":1950.0,"unknown":11.0,"lower_pct":40.082,"upper_pct":40.308,"phase_stress_low_pct":39.141,"phase_stress_high_pct":43.841},{"phase":"Approach","accidents":3015.0,"severe":1181.0,"unknown":11.0,"lower_pct":39.171,"upper_pct":39.536,"phase_stress_low_pct":37.708,"phase_stress_high_pct":45.107},{"phase":"Maneuvering","accidents":2692.0,"severe":1888.0,"unknown":1.0,"lower_pct":70.134,"upper_pct":70.171,"phase_stress_low_pct":67.213,"phase_stress_high_pct":73.215},{"phase":"Climb","accidents":919.0,"severe":458.0,"unknown":3.0,"lower_pct":49.837,"upper_pct":50.163,"phase_stress_low_pct":44.208,"phase_stress_high_pct":62.612},{"phase":"Descent","accidents":830.0,"severe":323.0,"unknown":2.0,"lower_pct":38.916,"upper_pct":39.157,"phase_stress_low_pct":34.108,"phase_stress_high_pct":55.546},{"phase":"Go-around","accidents":663.0,"severe":250.0,"unknown":1.0,"lower_pct":37.707,"upper_pct":37.858,"phase_stress_low_pct":32.051,"phase_stress_high_pct":57.482},{"phase":"Taxi","accidents":631.0,"severe":31.0,"unknown":1.0,"lower_pct":4.913,"upper_pct":5.071,"phase_stress_low_pct":4.144,"phase_stress_high_pct":36.073},{"phase":"Unassigned","accidents":423.0,"severe":306.0,"unknown":0.0,"lower_pct":72.34,"upper_pct":72.34,"phase_stress_low_pct":null,"phase_stress_high_pct":null},{"phase":"Standing","accidents":281.0,"severe":107.0,"unknown":4.0,"lower_pct":38.078,"upper_pct":39.502,"phase_stress_low_pct":26.884,"phase_stress_high_pct":71.039}],"1982-1991":[{"phase":"Landing","accidents":4092.0,"severe":295.0,"unknown":12.0,"lower_pct":7.209,"upper_pct":7.502,"phase_stress_low_pct":7.083,"phase_stress_high_pct":11.895},{"phase":"Takeoff","accidents":3567.0,"severe":1159.0,"unknown":8.0,"lower_pct":32.492,"upper_pct":32.717,"phase_stress_low_pct":31.841,"phase_stress_high_pct":36.356},{"phase":"Cruise","accidents":2919.0,"severe":1155.0,"unknown":3.0,"lower_pct":39.568,"upper_pct":39.671,"phase_stress_low_pct":38.603,"phase_stress_high_pct":43.612},{"phase":"Approach","accidents":1821.0,"severe":718.0,"unknown":9.0,"lower_pct":39.429,"upper_pct":39.923,"phase_stress_low_pct":37.909,"phase_stress_high_pct":45.975},{"phase":"Maneuvering","accidents":1607.0,"severe":1124.0,"unknown":1.0,"lower_pct":69.944,"upper_pct":70.006,"phase_stress_low_pct":66.905,"phase_stress_high_pct":73.385},{"phase":"Climb","accidents":519.0,"severe":268.0,"unknown":3.0,"lower_pct":51.638,"upper_pct":52.216,"phase_stress_low_pct":45.27,"phase_stress_high_pct":65.698},{"phase":"Descent","accidents":491.0,"severe":198.0,"unknown":2.0,"lower_pct":40.326,"upper_pct":40.733,"phase_stress_low_pct":35.106,"phase_stress_high_pct":58.129},{"phase":"Taxi","accidents":397.0,"severe":17.0,"unknown":1.0,"lower_pct":4.282,"upper_pct":4.534,"phase_stress_low_pct":3.617,"phase_stress_high_pct":36.938},{"phase":"Go-around","accidents":390.0,"severe":147.0,"unknown":0.0,"lower_pct":37.692,"upper_pct":37.692,"phase_stress_low_pct":31.749,"phase_stress_high_pct":59.091},{"phase":"Unassigned","accidents":277.0,"severe":204.0,"unknown":0.0,"lower_pct":73.646,"upper_pct":73.646,"phase_stress_low_pct":null,"phase_stress_high_pct":null},{"phase":"Standing","accidents":179.0,"severe":63.0,"unknown":2.0,"lower_pct":35.196,"upper_pct":36.313,"phase_stress_low_pct":25.0,"phase_stress_high_pct":70.235}],"1992-2000":[{"phase":"Landing","accidents":2839.0,"severe":225.0,"unknown":15.0,"lower_pct":7.925,"upper_pct":8.454,"phase_stress_low_pct":7.804,"phase_stress_high_pct":11.629},{"phase":"Takeoff","accidents":2322.0,"severe":779.0,"unknown":7.0,"lower_pct":33.549,"upper_pct":33.85,"phase_stress_low_pct":32.925,"phase_stress_high_pct":36.634},{"phase":"Cruise","accidents":1946.0,"severe":795.0,"unknown":8.0,"lower_pct":40.853,"upper_pct":41.264,"phase_stress_low_pct":39.95,"phase_stress_high_pct":44.189},{"phase":"Approach","accidents":1194.0,"severe":463.0,"unknown":2.0,"lower_pct":38.777,"upper_pct":38.945,"phase_stress_low_pct":37.399,"phase_stress_high_pct":43.75},{"phase":"Maneuvering","accidents":1085.0,"severe":764.0,"unknown":0.0,"lower_pct":70.415,"upper_pct":70.415,"phase_stress_low_pct":67.671,"phase_stress_high_pct":72.957},{"phase":"Climb","accidents":400.0,"severe":190.0,"unknown":0.0,"lower_pct":47.5,"upper_pct":47.5,"phase_stress_low_pct":42.793,"phase_stress_high_pct":58.167},{"phase":"Descent","accidents":339.0,"severe":125.0,"unknown":0.0,"lower_pct":36.873,"upper_pct":36.873,"phase_stress_low_pct":32.637,"phase_stress_high_pct":51.474},{"phase":"Go-around","accidents":273.0,"severe":103.0,"unknown":1.0,"lower_pct":37.729,"upper_pct":38.095,"phase_stress_low_pct":32.492,"phase_stress_high_pct":54.933},{"phase":"Taxi","accidents":234.0,"severe":14.0,"unknown":0.0,"lower_pct":5.983,"upper_pct":5.983,"phase_stress_low_pct":5.036,"phase_stress_high_pct":34.524},{"phase":"Unassigned","accidents":146.0,"severe":102.0,"unknown":0.0,"lower_pct":69.863,"upper_pct":69.863,"phase_stress_low_pct":null,"phase_stress_high_pct":null},{"phase":"Standing","accidents":102.0,"severe":44.0,"unknown":2.0,"lower_pct":43.137,"upper_pct":45.098,"phase_stress_low_pct":30.137,"phase_stress_high_pct":72.549}],"2001-2007":[{"phase":"Landing","accidents":2236.0,"severe":166.0,"unknown":2067.0,"lower_pct":7.424,"upper_pct":99.866,"phase_stress_low_pct":7.332,"phase_stress_high_pct":99.87},{"phase":"Takeoff","accidents":1539.0,"severe":540.0,"unknown":996.0,"lower_pct":35.088,"upper_pct":99.805,"phase_stress_low_pct":34.461,"phase_stress_high_pct":99.813},{"phase":"Cruise","accidents":1309.0,"severe":513.0,"unknown":790.0,"lower_pct":39.19,"upper_pct":99.542,"phase_stress_low_pct":38.369,"phase_stress_high_pct":99.564},{"phase":"Approach","accidents":844.0,"severe":365.0,"unknown":477.0,"lower_pct":43.246,"upper_pct":99.763,"phase_stress_low_pct":41.858,"phase_stress_high_pct":99.78},{"phase":"Maneuvering","accidents":703.0,"severe":496.0,"unknown":206.0,"lower_pct":70.555,"upper_pct":99.858,"phase_stress_low_pct":67.852,"phase_stress_high_pct":99.87},{"phase":"Descent","accidents":227.0,"severe":82.0,"unknown":144.0,"lower_pct":36.123,"upper_pct":99.559,"phase_stress_low_pct":32.157,"phase_stress_high_pct":99.66},{"phase":"Climb","accidents":220.0,"severe":126.0,"unknown":94.0,"lower_pct":57.273,"upper_pct":100.0,"phase_stress_low_pct":50.806,"phase_stress_high_pct":100.0},{"phase":"Go-around","accidents":176.0,"severe":65.0,"unknown":111.0,"lower_pct":36.932,"upper_pct":100.0,"phase_stress_low_pct":31.863,"phase_stress_high_pct":100.0},{"phase":"Taxi","accidents":167.0,"severe":13.0,"unknown":154.0,"lower_pct":7.784,"upper_pct":100.0,"phase_stress_low_pct":6.667,"phase_stress_high_pct":100.0},{"phase":"Standing","accidents":69.0,"severe":13.0,"unknown":56.0,"lower_pct":18.841,"upper_pct":100.0,"phase_stress_low_pct":13.402,"phase_stress_high_pct":100.0},{"phase":"Unassigned","accidents":68.0,"severe":40.0,"unknown":27.0,"lower_pct":58.824,"upper_pct":98.529,"phase_stress_low_pct":null,"phase_stress_high_pct":null}]}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("data").textContent);
+const n=(value,precision=0)=>value.toLocaleString("en-US",{minimumFractionDigits:precision,maximumFractionDigits:precision});
+const sign=(value,precision=1)=>(value>0?"+":value<0?"−":"")+n(Math.abs(value),precision);
+const options=(id,names)=>$(id).replaceChildren(...names.map(label=>new Option(label,label)));
+const metric=(title,value,desc)=>'<div><h3>'+title+'</h3><strong>'+value+'</strong><p class="mini">'+desc+'</p></div>';
+const track=(width,alt=false)=>'<div class="track"><div class="fill '+(alt?'alt':'')+'" style="width:'+width+'%"></div></div>';
+const periods=Object.keys(data);
+options("period",periods.map((p,i)=>p.replace("-","–")+(i===3?" · Coverage only":"")));
+let phase="Maneuvering";
+function reset(){
+ $("period").selectedIndex=0;$("policy").selectedIndex=0;$("slots").value=100;
+ phase="Maneuvering";render();
+}
+function allocate(rows,key,count){
+ const total=rows.reduce((sum,r)=>sum+r[key],0);
+ const parts=rows.map(r=>({ ...r, slots:Math.floor(count*r[key]/total),rem:count*r[key]%total }));
+ const left=count-parts.reduce((sum,r)=>sum+r.slots,0);
+ parts.sort((a,b)=>b.rem-a.rem||a.phase.localeCompare(b.phase,"en"));
+ parts.slice(0,left).forEach(r=>r.slots++);
+ return parts.sort((a,b)=>b[key]-a[key]||a.phase.localeCompare(b.phase,"en"));
+}
+function range(label,low,high,alt=false){
+ return '<div class="row"><span>'+label+'</span><strong>'+n(low,1)+'% – '+n(high,1)+'%</strong></div>'+
+ '<div class="track"><div class="fill '+(alt?'alt':'')+'" style="left:'+Math.min(low,99.5)+'%;width:'+(high-low)+'%"></div></div>';
+}
+function render(){
+ const period=periods[$("period").selectedIndex], later=period==="2001-2007", rows=data[period];
+ const count=+$("slots").value, basis=$("policy").value, key=later?"unknown":basis;
+ const sum=k=>rows.reduce((v,r)=>v+r[k],0);
+ $("policy").disabled=$("slots").disabled=later;
+ $("capacity").textContent=later?"Paused":count+" files";
+ const groups=allocate(rows,key,count);
+ $("metrics").innerHTML=metric("Accidents",n(sum("accidents")),period.replace("-","–")+" cohort")+
+ metric("Recorded severe",n(sum("severe")),n(100*sum("severe")/sum("accidents"),1)+"% of reports")+
+ metric("Unresolved outcome",n(sum("unknown")),n(100*sum("unknown")/sum("accidents"),1)+"% of reports")+
+ metric("Unassigned phase",n(rows.find(r=>r.phase==="Unassigned").accidents),"Included in counts");
+ const host=$("distribution");
+ const heading=host.parentElement.querySelector("h2");
+ heading.textContent=later?"Unresolved outcomes by phase":"Suggested review sample";
+ heading.nextElementSibling.textContent=later?"Sampling is paused. Select a phase to see how incomplete injury data affect the comparison.":"Select a phase to inspect its evidence. Unassigned cases stay in the sample so missing phase information remains visible.";
+ if(host.dataset.order!==period+key){
+   host.dataset.order=period+key;host.replaceChildren();
+   groups.forEach(g=>{
+     const b=document.createElement("button");b.addEventListener("click",()=>{phase=g.phase;render()});host.appendChild(b);
+   });
+ }
+ const value=r=>later?r.unknown:r.slots;
+ groups.forEach((g,i)=>{
+   const b=host.children[i];
+   b.setAttribute("aria-pressed",String(phase===g.phase));
+   b.innerHTML="<span>"+g.phase+"</span>"+track(100*value(g)/value(groups[0]),phase===g.phase)+"<strong>"+n(value(g))+"</strong>";
+ });
+ const picked=groups.find(g=>g.phase===phase);
+ $("phase").textContent=phase;
+ $("assigned").textContent=later?"Coverage only":picked.slots+" review files";
+ $("evidence").innerHTML=[["Reported accidents",picked.accidents],["Recorded severe",picked.severe],["Unresolved outcomes",picked.unknown],["Other known outcomes",picked.accidents-picked.severe-picked.unknown]].map(([name,value])=>'<div class="row"><span>'+name+'</span><b>'+n(value)+'</b></div>').join("");
+ $("bands").innerHTML=range("Outcome uncertainty",picked.lower_pct,picked.upper_pct)+(phase==="Unassigned"?
+   '<p class="mini">Phase reassignment applies to named phases only.</p>':range("Including phase uncertainty",picked.phase_stress_low_pct,picked.phase_stress_high_pct,true));
+ const top=groups.slice(0,3);
+ $("allocation").innerHTML=later?"<b>Do not rank phases for intervention.</b> Injury records are incomplete. Recover original reporting fields before comparing this period to earlier years.":
+  "<b>"+top.reduce((s,r)=>s+r.slots,0)+" of "+count+" review slots</b> go to "+top.map(r=>r.phase.toLowerCase()).join(", ").replace(/, ([^,]+)$/,", and $1")+". This allocation follows "+(basis==="severe"?"recorded severe events.":"accident volume.");
+ $("decision").innerHTML=later?"<b>Coverage check only.</b> The width of each interval reflects missing information. Treating missing values as zero would hide this uncertainty.":
+  "<b>"+n(picked.lower_pct,1)+"% recorded severe.</b> "+(phase==="Unassigned"?"Check source narratives for missing flight phase before reallocating files.":"Use the selected files for historical review. Present-day safety decisions require recent exposure by phase.");
+}
+
+$("reset").addEventListener("click",reset);
+document.querySelectorAll("select,input").forEach(el=>el.addEventListener("input",render));
+reset();
+</script>
+</html>

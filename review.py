@@ -76,9 +76,9 @@ def audit(data):
     return events, ambiguous, annual, pd.DataFrame(audit_rows).set_index("field").astype(int)
 
 
-def cohort(events):
+def cohort(events, start=1982, end=2000):
     selected = events.loc[
-        events[TYPE].eq("Accident") & events[DATE].dt.year.between(1982, 2000)
+        events[TYPE].eq("Accident") & events[DATE].dt.year.between(start, end)
         & events.Country.eq("United States") & events[PURPOSE].eq("Personal")
     ].copy()
     selected["phase"] = selected[PHASE].replace(["Unknown", "Other"], None).fillna("Unassigned")
@@ -87,9 +87,9 @@ def cohort(events):
     return selected
 
 
-def compare(selected):
+def compare(selected, periods=((1982, 2000), (1982, 1991), (1992, 2000))):
     result = []
-    for start, end in [(1982, 2000), (1982, 1991), (1992, 2000)]:
+    for start, end in periods:
         subset = selected.loc[selected[DATE].dt.year.between(start, end)]
         table = subset.groupby("phase").agg(
             accidents=("rows", "size"), severe=("severe", "sum"), unknown=("unresolved", "sum"))
@@ -117,6 +117,9 @@ def main():
     selected = cohort(events)
     phases = compare(selected)
     OUT.mkdir(exist_ok=True)
+    # Keep sparse later vintages separate from the main comparison.
+    later = compare(cohort(events, 2001, 2007), periods=[(2001, 2007)])
+    later.to_csv(OUT / "coverage_check.csv", float_format="%.3f")
     annual.to_csv(OUT / "yearly_coverage.csv")
     ambiguous.to_csv(OUT / "quarantined_ids.csv")
     injury.to_csv(OUT / "injury_bridge.csv")
